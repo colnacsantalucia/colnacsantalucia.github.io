@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio Nacional Santa Lucía | Lambaré - Paraguay</title>
+    <meta name="description" content="Colegio Nacional Santa Lucía - Forjando el futuro, un estudiante a la vez. Oferta educativa: Bachillerato Técnico en Informática (Apertura 2027), Ciencias Básicas y Ciencias Sociales en Lambaré.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para íconos sociales y académicos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cnsl: {
+                            navy: '#1D3E8A',      // Azul institucional del escudo
+                            dark: '#13295C',      // Azul marino profundo
+                            sky: '#0EA5E9',       // Celeste vibrante
+                            light: '#E0F2FE',     // Celeste suave de fondo
+                            red: '#DC2626',       // Acento rojo de la antorcha/bandera
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(29, 62, 138, 0.12)',
+                        'glow': '0 0 25px rgba(14, 165, 233, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Patrón geométrico sutil para la portada institucional */
+        .hero-pattern {
+            background-color: #13295C;
+            background-image: 
+                radial-gradient(at 85% 15%, rgba(14, 165, 233, 0.28) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(29, 62, 138, 0.85) 0px, transparent 55%),
+                linear-gradient(135deg, #13295C 0%, #1D3E8A 60%, #0C4A6E 100%);
+        }
+        .grid-overlay {
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-cnsl-sky selection:text-white">
+
+    <!-- =====================================================================
+         BARRA DE NAVEGACIÓN FIJA (NAVBAR)
+         ===================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Marca Institucional: Logo + Nombre -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                        <!-- 
+                            LOGO OFICIAL DEL COLEGIO:
+                            Coloca "logo_cnsl.png" en la misma carpeta que este archivo index.html.
+                            Si la imagen está disponible, se mostrará automáticamente; de lo contrario,
+                            se visualiza el escudo SVG de respaldo.
+                        -->
+                        <img id="cnsl-logo-navbar"
+                             src="logo_cnsl.png"
+                             alt="Escudo Colegio Nacional Santa Lucía"
+                             class="cnsl-logo-img hidden w-full h-full object-contain drop-shadow-sm">
+                        <svg id="cnsl-fallback-navbar" viewBox="0 0 240 280" class="cnsl-logo-fallback w-full h-full drop-shadow-sm" aria-label="Escudo Colegio Nacional Santa Lucía">
+                            <!-- Contorno exterior blanco y borde azul -->
+                            <path d="M120 8 L226 32 C226 155 192 225 120 272 C48 225 14 155 14 32 Z" fill="#FFFFFF" stroke="#1D3E8A" stroke-width="4"/>
+                            <!-- Cuerpo principal azul -->
+                            <path d="M120 22 L212 43 C212 150 182 213 120 256 C58 213 28 150 28 43 Z" fill="#1D3E8A"/>
+                            <!-- Franja superior roja -->
+                            <path d="M35 48 Q120 68 205 48 L207 39 Q120 59 33 39 Z" fill="#DC2626"/>
+                            <!-- Franja superior blanca -->
+                            <path d="M34 55 Q120 75 206 55 L205 48 Q120 68 35 48 Z" fill="#FFFFFF"/>
+                            <!-- Franja superior azul -->
+                            <path d="M33 62 Q120 82 207 62 L206 55 Q120 75 34 55 Z" fill="#0EA5E9"/>
+                            <!-- Texto superior curvo simulado -->
+                            <text x="120" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15.5" letter-spacing="0.8">COLEGIO NACIONAL</text>
+                            <!-- Libro abierto -->
+                            <path d="M68 152 Q94 142 118 154 L118 182 Q94 170 64 180 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                            <path d="M172 152 Q146 142 122 154 L122 182 Q146 170 176 180 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                            <line x1="75" y1="160" x2="110" y2="162" stroke="#64748B" stroke-width="2"/>
+                            <line x1="75" y1="168" x2="110" y2="170" stroke="#64748B" stroke-width="2"/>
+                            <line x1="165" y1="160" x2="130" y2="162" stroke="#64748B" stroke-width="2"/>
+                            <line x1="165" y1="168" x2="130" y2="170" stroke="#64748B" stroke-width="2"/>
+                            <!-- Antorcha central -->
+                            <polygon points="122,138 134,138 130,192 126,192" fill="#1E293B"/>
+                            <rect x="120" y="133" width="16" height="5" rx="2" fill="#E2E8F0"/>
+                            <!-- Llama roja y blanca -->
+                            <path d="M128 102 C138 112 142 124 133 132 L123 132 C115 124 119 110 128 102 Z" fill="#DC2626"/>
+                            <path d="M128 112 C133 118 134 125 130 131 L126 131 C122 125 123 118 128 112 Z" fill="#FDE047"/>
+                            <!-- Textos inferiores -->
+                            <text x="120" y="212" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1">SANTA LUCÍA</text>
+                            <text x="120" y="233" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">LAMBARÉ</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-cnsl-navy text-base sm:text-lg leading-tight tracking-tight">
+                            Colegio Nacional Santa Lucía
+                        </span>
+                        <span class="text-xs font-medium text-slate-500 hidden sm:inline-block">
+                            Lambaré • Paraguay
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación (Desktop) -->
+                <nav class="hidden lg:flex items-center gap-7">
+                    <a href="#inicio" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Inicio</a>
+                    <a href="#oferta-educativa" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Oferta Educativa</a>
+                    <a href="#horarios" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Horarios</a>
+                    <a href="#nosotros" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Nosotros</a>
+                    <a href="#contacto" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Ubicación y Contacto</a>
+                </nav>
+
+                <!-- Botón CTA Desktop -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20las%20inscripciones%20en%20el%20Colegio%20Nacional%20Santa%20Lucía." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-cnsl-navy hover:bg-cnsl-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
+                        <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+                        <span>Inscripciones / WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- Botón Hamburguesa (Móvil) -->
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 shadow-xl">
+            <div class="flex flex-col space-y-2">
+                <a href="#inicio" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Inicio</a>
+                <a href="#oferta-educativa" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Oferta Educativa</a>
+                <a href="#horarios" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Horarios de Atención</a>
+                <a href="#nosotros" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Nosotros</a>
+                <a href="#contacto" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Ubicación y Contacto</a>
+                <div class="pt-2">
+                    <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20las%20inscripciones%20en%20el%20Colegio%20Nacional%20Santa%20Lucía." 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-3.5 rounded-xl shadow-md transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Inscripciones por WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECCIÓN HERO (PORTADA INSTITUCIONAL)
+         ===================================================================== -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 hero-pattern text-white overflow-hidden">
+        <!-- Superposición de cuadrícula geométrica -->
+        <div class="absolute inset-0 grid-overlay pointer-events-none"></div>
+        
+        <!-- Esferas decorativas difuminadas -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cnsl-sky/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Columna Izquierda: Contenido Textual y Botones -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    
+                    <!-- Badge Destacado Apertura 2027 -->
+                    <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-sky-200 shadow-lg">
+                        <span class="flex h-2.5 w-2.5 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cnsl-red"></span>
+                        </span>
+                        <span>📢 ¡Apertura 2027! Nuevo Bachillerato Técnico en Informática</span>
+                    </div>
+
+                    <!-- Título Principal -->
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight text-white">
+                        Colegio Nacional <span class="text-sky-300 block sm:inline">Santa Lucía</span>
+                    </h1>
+
+                    <!-- Lema Institucional -->
+                    <p class="text-lg sm:text-2xl font-medium text-sky-100/95 italic border-l-4 border-cnsl-sky pl-4 max-w-2xl mx-auto lg:mx-0 text-left">
+                        “Forjando el futuro, un estudiante a la vez.”
+                    </p>
+
+                    <!-- Descripción Breve -->
+                    <p class="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Institución educativa referente en el Barrio Santa Lucía de Lambaré. Formamos jóvenes íntegros con excelencia académica, valores ciudadanos y preparación técnica y científica en nuestros tres turnos.
+                    </p>
+
+                    <!-- Botones de Acción (CTA) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#oferta-educativa" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cnsl-sky hover:bg-sky-400 text-slate-950 font-bold px-7 py-4 rounded-2xl shadow-glow transition-all duration-200 transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            <span>Explorar Bachilleratos</span>
+                        </a>
+                        <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20los%20bachilleratos%20del%20Colegio%20Nacional%20Santa%20Lucía" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white font-semibold px-7 py-4 rounded-2xl transition-all duration-200">
+                            <i class="fa-brands fa-whatsapp text-xl text-emerald-400"></i>
+                            <span>Consultar por WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Rápidos de Turnos -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-sky-100/90">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-sun text-amber-300"></i>
+                            <span>Turno Mañana</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-sun text-sky-300"></i>
+                            <span>Turno Tarde</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-moon text-indigo-300"></i>
+                            <span>Turno Noche</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Escudo Institucional en Destaque -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 sm:w-72 md:w-80 animate-float">
+                        <!-- Resplandor detrás del escudo -->
+                        <div class="absolute inset-4 bg-cnsl-sky/30 rounded-full blur-2xl"></div>
+                        
+                        <div class="relative bg-white/10 backdrop-blur-md border border-white/20 p-6 sm:p-8 rounded-3xl shadow-2xl flex flex-col items-center">
+                            <!-- Imagen principal del logo en portada ("logo_cnsl.png") -->
+                            <img id="cnsl-logo-hero"
+                                 src="logo_cnsl.png"
+                                 alt="Escudo Oficial Colegio Nacional Santa Lucía"
+                                 class="cnsl-logo-img hidden w-48 sm:w-56 h-auto object-contain drop-shadow-2xl">
+
+                            <!-- Escudo SVG de respaldo mientras no haya archivo local cargado -->
+                            <svg id="cnsl-fallback-hero" viewBox="0 0 240 280" class="cnsl-logo-fallback w-48 sm:w-56 h-auto drop-shadow-2xl" aria-label="Escudo Oficial Colegio Nacional Santa Lucía">
+                                <path d="M120 8 L226 32 C226 155 192 225 120 272 C48 225 14 155 14 32 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+                                <path d="M120 22 L212 43 C212 150 182 213 120 256 C58 213 28 150 28 43 Z" fill="#1D3E8A"/>
+                                <path d="M35 48 Q120 68 205 48 L207 39 Q120 59 33 39 Z" fill="#DC2626"/>
+                                <path d="M34 55 Q120 75 206 55 L205 48 Q120 68 35 48 Z" fill="#FFFFFF"/>
+                                <path d="M33 62 Q120 82 207 62 L206 55 Q120 75 34 55 Z" fill="#0EA5E9"/>
+                                <text x="120" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="15.5" letter-spacing="0.8">COLEGIO NACIONAL</text>
+                                <path d="M68 152 Q94 142 118 154 L118 182 Q94 170 64 180 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                                <path d="M172 152 Q146 142 122 154 L122 182 Q146 170 176 180 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                                <line x1="75" y1="160" x2="110" y2="162" stroke="#64748B" stroke-width="2"/>
+                                <line x1="75" y1="168" x2="110" y2="170" stroke="#64748B" stroke-width="2"/>
+                                <line x1="165" y1="160" x2="130" y2="162" stroke="#64748B" stroke-width="2"/>
+                                <line x1="165" y1="168" x2="130" y2="170" stroke="#64748B" stroke-width="2"/>
+                                <polygon points="122,138 134,138 130,192 126,192" fill="#1E293B"/>
+                                <rect x="120" y="133" width="16" height="5" rx="2" fill="#E2E8F0"/>
+                                <path d="M128 102 C138 112 142 124 133 132 L123 132 C115 124 119 110 128 102 Z" fill="#DC2626"/>
+                                <path d="M128 112 C133 118 134 125 130 131 L126 131 C122 125 123 118 128 112 Z" fill="#FDE047"/>
+                                <text x="120" y="212" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="1">SANTA LUCÍA</text>
+                                <text x="120" y="233" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-weight="700" font-size="13" letter-spacing="1.5">LAMBARÉ</text>
+                            </svg>
+
+                            <div class="mt-4 text-center">
+                                <span class="inline-block text-xs font-bold uppercase tracking-widest text-sky-200 bg-cnsl-dark/60 px-3 py-1 rounded-full">
+                                    Educación Media • Nivel Secundario
+                                </span>
+                            </div>
+
+                            <!-- Cargador / Selector Local para Previsualizar el Logo Original al Instante -->
+                            <div id="logo-preview-controls" class="mt-4 w-full pt-3 border-t border-white/15 text-center space-y-2">
+                                <label for="logo-file-input"
+                                       class="w-full cursor-pointer inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold py-2 px-3 rounded-xl border border-white/25 transition">
+                                    <i class="fa-solid fa-image text-sky-300"></i>
+                                    <span>Probar logo local</span>
+                                </label>
+                                <input id="logo-file-input"
+                                       type="file"
+                                       accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                                       class="sr-only">
+                                <div class="flex items-center justify-between gap-2 text-[11px] text-sky-100/90 px-1">
+                                    <span id="logo-status-text" class="truncate">Archivo: logo_cnsl.png</span>
+                                    <button id="logo-reset-btn"
+                                            type="button"
+                                            class="hidden text-sky-300 hover:text-white underline font-semibold flex-shrink-0">
+                                        Restaurar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN OFERTA EDUCATIVA (LOS 3 BACHILLERATOS)
+         ===================================================================== -->
+    <section id="oferta-educativa" class="py-20 lg:py-28 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado de Sección -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-cnsl-sky bg-cnsl-light px-4 py-1.5 rounded-full mb-3">
+                    Propuesta Académica
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cnsl-dark tracking-tight">
+                    Nuestra Oferta Educativa
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-slate-600">
+                    Contamos con tres modalidades de Bachillerato diseñadas para potenciar el talento de cada estudiante y adaptarse a sus metas universitarias y laborales.
+                </p>
+            </div>
+
+            <!-- Grid de 3 Tarjetas de Bachilleratos -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+                <!-- TARJETA 1: BTI (DESTACADA - APERTURA 2027) -->
+                <article class="relative bg-white rounded-3xl border-2 border-cnsl-sky shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+                    <!-- Cinta Superior de Novedad -->
+                    <div class="bg-gradient-to-r from-cnsl-red to-rose-600 text-white text-center py-2 px-4 text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                        <span>¡NUEVO! APERTURA 2027</span>
+                        <i class="fa-solid fa-star text-amber-300"></i>
+                    </div>
+
+                    <div class="p-7 sm:p-8 flex-1 flex flex-col">
+                        <!-- Icono + Badge de Turno -->
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-cnsl-light text-cnsl-navy flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                                <i class="fa-solid fa-sun text-amber-500"></i>
+                                Turno Mañana
+                            </span>
+                        </div>
+
+                        <!-- Título -->
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cnsl-dark mb-3 leading-snug">
+                            Bachillerato Técnico en Informática (BTI)
+                        </h3>
+
+                        <!-- Descripción -->
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                            Formación técnica de vanguardia en desarrollo de software, programación, redes, soporte técnico y herramientas digitales para el mundo laboral y universitario.
+                        </p>
+
+                        <!-- Puntos Clave del Perfil -->
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 border-t border-slate-100 pt-5">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
+                                <span>Programación y desarrollo web/software</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
+                                <span>Redes, hardware y soporte técnico</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
+                                <span>Título Técnico de Nivel Medio</span>
+                            </li>
+                        </ul>
+
+                        <!-- Botón CTA WhatsApp Prellenado -->
+                        <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20consultar%20sobre%20los%20cupos%20para%20la%20Apertura%202027%20del%20Bachillerato%20Técnico%20en%20Informática%20(Turno%20Mañana)." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-cnsl-navy hover:bg-cnsl-dark text-white font-bold py-3.5 px-5 rounded-2xl shadow-md hover:shadow-lg transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+                            <span>Consultar cupos 2027</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- TARJETA 2: CIENCIAS BÁSICAS Y TECNOLOGÍA -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 shadow-soft hover:shadow-xl hover:border-cnsl-sky/50 transition-all duration-300 flex flex-col overflow-hidden group">
+                    <div class="h-2 bg-cnsl-navy"></div>
+                    <div class="p-7 sm:p-8 flex-1 flex flex-col">
+                        <!-- Icono + Badge de Turno -->
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-cnsl-navy flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-atom"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                                <i class="fa-solid fa-cloud-sun text-cnsl-sky"></i>
+                                Turno Tarde
+                            </span>
+                        </div>
+
+                        <!-- Título -->
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cnsl-dark mb-3 leading-snug">
+                            Bachillerato Científico en Ciencias Básicas y Tecnología
+                        </h3>
+
+                        <!-- Descripción -->
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                            Sólida preparación en matemáticas, física, química, biología e investigación científica, ideal para carreras de ingeniería, salud y ciencias exactas.
+                        </p>
+
+                        <!-- Puntos Clave del Perfil -->
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 border-t border-slate-100 pt-5">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-navy"></i>
+                                <span>Base sólida en ciencias exactas y naturales</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-navy"></i>
+                                <span>Metodología de investigación y laboratorio</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-navy"></i>
+                                <span>Enfoque preuniversitario integral</span>
+                            </li>
+                        </ul>
+
+                        <!-- Botón CTA WhatsApp Prellenado -->
+                        <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20el%20Bachillerato%20Científico%20en%20Ciencias%20Básicas%20y%20Tecnología%20(Turno%20Tarde)." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-cnsl-navy text-cnsl-navy hover:text-white font-bold py-3.5 px-5 rounded-2xl transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg text-emerald-600 group-hover:text-emerald-300"></i>
+                            <span>Más información</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- TARJETA 3: CIENCIAS SOCIALES -->
+                <article class="bg-white rounded-3xl border border-slate-200/90 shadow-soft hover:shadow-xl hover:border-cnsl-sky/50 transition-all duration-300 flex flex-col overflow-hidden group">
+                    <div class="h-2 bg-cnsl-sky"></div>
+                    <div class="p-7 sm:p-8 flex-1 flex flex-col">
+                        <!-- Icono + Badge de Turno -->
+                        <div class="flex items-center justify-between gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-cnsl-navy flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
+                                <i class="fa-solid fa-moon text-indigo-600"></i>
+                                Turno Noche
+                            </span>
+                        </div>
+
+                        <!-- Título -->
+                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cnsl-dark mb-3 leading-snug">
+                            Bachillerato Científico en Ciencias Sociales
+                        </h3>
+
+                        <!-- Descripción -->
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
+                            Enfoque integral en humanidades, historia, economía, comunicación y liderazgo ciudadano, con horarios flexibles pensados para jóvenes y adultos que trabajan o buscan superarse.
+                        </p>
+
+                        <!-- Puntos Clave del Perfil -->
+                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 border-t border-slate-100 pt-5">
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
+                                <span>Formación en derecho, economía y humanidades</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
+                                <span>Ideal para jóvenes y adultos trabajadores</span>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
+                                <span>Acompañamiento docente cercano</span>
+                            </li>
+                        </ul>
+
+                        <!-- Botón CTA WhatsApp Prellenado -->
+                        <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20el%20Bachillerato%20Científico%20en%20Ciencias%20Sociales%20(Turno%20Noche)." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-cnsl-navy text-cnsl-navy hover:text-white font-bold py-3.5 px-5 rounded-2xl transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg text-emerald-600 group-hover:text-emerald-300"></i>
+                            <span>Más información</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN HORARIOS DE ATENCIÓN EN SECRETARÍA
+         ===================================================================== -->
+    <section id="horarios" class="py-20 bg-gradient-to-b from-white to-slate-50 border-t border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Columna Izquierda: Banner Visual del Horario Oficial (5 columnas) -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-cnsl-dark via-cnsl-navy to-sky-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-cnsl-sky/20 rounded-full blur-2xl pointer-events-none"></div>
+                        
+                        <div class="relative space-y-4">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest bg-white/15 text-sky-200 px-3.5 py-1.5 rounded-full">
+                                <i class="fa-regular fa-clock"></i>
+                                Secretaría Institucional
+                            </span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                                Horario de Atención
+                            </h2>
+                            <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed">
+                                Nuestro equipo administrativo atiende de forma continuada durante los turnos tarde y noche para acompañar a estudiantes, padres y postulantes.
+                            </p>
+                        </div>
+
+                        <!-- Recuadro de Horario Destacado -->
+                        <div class="relative my-8 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6">
+                            <p class="text-xs font-bold uppercase tracking-wider text-sky-200 mb-1">
+                                Lunes a Viernes
+                            </p>
+                            <div class="flex items-baseline gap-2">
+                                <span class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+                                    13:00 a 20:00 h
+                                </span>
+                            </div>
+                            <p class="text-xs text-sky-100/80 mt-2">
+                                Atención presencial y vía WhatsApp oficial
+                            </p>
+                        </div>
+
+                        <!-- Indicador Dinámico de Estado en Tiempo Real -->
+                        <div id="secretary-status-box" class="relative flex items-center gap-3 bg-slate-900/50 border border-white/15 rounded-2xl px-4 py-3.5">
+                            <span id="secretary-status-dot" class="flex h-3 w-3 relative flex-shrink-0">
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-slate-400"></span>
+                            </span>
+                            <span id="secretary-status-text" class="text-xs sm:text-sm font-semibold text-white">
+                                Verificando horario de atención...
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Trámites Disponibles y Contacto Directo (7 columnas) -->
+                    <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                        <div class="space-y-4">
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-cnsl-dark">
+                                Gestiones y Consultas en Secretaría
+                            </h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Acércate dentro de nuestro horario de <strong>13:00 a 20:00 horas</strong> para realizar tus trámites académicos y administrativos con atención personalizada:
+                            </p>
+
+                            <!-- Grid de Trámites -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-cnsl-light text-cnsl-navy flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-file-signature"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-cnsl-dark">Inscripciones 2027</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">Información de cupos y requisitos para los 3 bachilleratos.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-cnsl-navy flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-certificate"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-cnsl-dark">Constancias y Certificados</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">Solicitud de constancias de estudio y antecedentes académicos.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-sky-50 text-cnsl-sky flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-right-left"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-cnsl-dark">Traslados y Documentación</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">Asesoramiento para recepción y entrega de documentos.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                                        <i class="fa-solid fa-user-check"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-cnsl-dark">Atención a Familias</h4>
+                                        <p class="text-xs text-slate-500 mt-0.5">Orientación educativa y coordinación con dirección.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pie de la tarjeta con CTA -->
+                        <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="text-center sm:text-left">
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">¿Deseas consultar antes de venir?</p>
+                                <p class="text-sm font-semibold text-slate-700">Escríbenos directamente a Secretaría</p>
+                            </div>
+                            <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20hacer%20una%20consulta%20a%20la%20Secretaría%20del%20Colegio%20Nacional%20Santa%20Lucía." 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-cnsl-navy hover:bg-cnsl-dark text-white font-bold px-6 py-3.5 rounded-2xl shadow-sm hover:shadow-md transition">
+                                <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+                                <span>Agendar consulta por WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN NOSOTROS / VALORES INSTITUCIONALES
+         ===================================================================== -->
+    <section id="nosotros" class="py-20 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Texto Institucional -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-cnsl-navy bg-blue-50 px-4 py-1.5 rounded-full">
+                        Identidad Institucional
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cnsl-dark leading-tight">
+                        Comprometidos con la educación de <span class="text-cnsl-sky">Lambaré</span>
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        En el <strong>Colegio Nacional Santa Lucía</strong> trabajamos día a día bajo nuestro lema <em>“Forjando el futuro, un estudiante a la vez”</em>, brindando un espacio seguro, inclusivo y exigente en el corazón del Barrio Santa Lucía.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Nuestro equipo directivo y docente acompaña de manera personalizada el crecimiento académico y humano de cada alumno, impulsando la innovación tecnológica con la próxima apertura del Bachillerato Técnico en Informática en 2027.
+                    </p>
+                </div>
+
+                <!-- 4 Pilares Institucionales -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-cnsl-sky/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-cnsl-navy text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-cnsl-dark mb-2">Tres Turnos Disponibles</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Opciones educativas en los turnos Mañana, Tarde y Noche para adecuarnos a las necesidades de cada familia y estudiante.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-cnsl-sky/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-cnsl-sky text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-cnsl-dark mb-2">Acompañamiento Docente</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Profesionales comprometidos con la calidad educativa, el seguimiento cercano y la orientación vocacional.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-cnsl-sky/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-cnsl-red text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-cnsl-dark mb-2">Innovación y Futuro</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Actualización constante de nuestra oferta formativa con el nuevo Bachillerato Técnico en Informática para el 2027.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-cnsl-sky/40 transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl mb-4">
+                            <i class="fa-solid fa-people-roof"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-cnsl-dark mb-2">Comunidad y Valores</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Fomentamos el respeto, la responsabilidad, el sentido de pertenencia y el liderazgo positivo en el Barrio Santa Lucía.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECCIÓN UBICACIÓN, CONTACTO Y REDES SOCIALES
+         ===================================================================== -->
+    <section id="contacto" class="py-20 lg:py-28 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-cnsl-sky bg-cnsl-light px-4 py-1.5 rounded-full mb-3">
+                    Canales Oficiales
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cnsl-dark tracking-tight">
+                    Ubicación y Contacto
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-slate-600">
+                    Visítanos en nuestra sede o comunícate directamente a través de nuestros canales oficiales para recibir atención personalizada.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Tarjeta de Datos de Contacto y Redes (5 columnas) -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 shadow-soft p-7 sm:p-8 flex flex-col justify-between space-y-8">
+                    <div class="space-y-6">
+                        <h3 class="font-display font-bold text-xl text-cnsl-dark border-b border-slate-100 pb-4">
+                            Información Institucional
+                        </h3>
+
+                        <!-- Dirección -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-cnsl-light text-cnsl-navy flex items-center justify-center flex-shrink-0 text-lg mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Dirección</p>
+                                <p class="text-slate-800 font-semibold mt-0.5 leading-snug">
+                                    Vencedores del Chaco y Medalla Milagrosa, Barrio Santa Lucía - Lambaré, Paraguay.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Horario de Secretaría -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-sky-50 text-cnsl-sky flex items-center justify-center flex-shrink-0 text-lg mt-0.5">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Horario de Atención</p>
+                                <p class="text-slate-800 font-semibold mt-0.5 leading-snug">
+                                    Lunes a Viernes de 13:00 h a 20:00 h
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Teléfono / WhatsApp Oficial -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 text-lg mt-0.5">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Teléfono / WhatsApp Oficial</p>
+                                <div class="flex flex-wrap items-center gap-3 mt-1">
+                                    <a href="https://wa.me/595991776429" target="_blank" rel="noopener noreferrer" class="text-lg font-extrabold text-cnsl-navy hover:text-cnsl-sky transition">
+                                        0991 776 429
+                                    </a>
+                                    <a href="tel:+595991776429" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg transition">
+                                        <i class="fa-solid fa-phone mr-1"></i> Llamar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botón Cómo llegar en Google Maps -->
+                        <div class="pt-2">
+                            <a href="https://maps.app.goo.gl/rGsvji3JdsL87wX86" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2.5 bg-cnsl-navy hover:bg-cnsl-dark text-white font-bold py-3.5 px-5 rounded-2xl shadow-sm hover:shadow-md transition-all">
+                                <i class="fa-solid fa-map-location-dot text-sky-300 text-lg"></i>
+                                <span>Cómo llegar en Google Maps</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Redes Sociales Oficiales -->
+                    <div class="pt-6 border-t border-slate-100">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">
+                            Síguenos en nuestras redes oficiales
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- Facebook -->
+                            <a href="https://www.facebook.com/profile.php?id=61551462871983" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#166FE5] text-white font-semibold py-3 px-4 rounded-xl text-sm shadow-sm transition transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-facebook text-lg"></i>
+                                <span>Facebook</span>
+                            </a>
+
+                            <!-- Instagram -->
+                            <a href="https://www.instagram.com/cnsllambare/" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-2 bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white font-semibold py-3 px-4 rounded-xl text-sm shadow-sm transition transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                                <span>Instagram</span>
+                            </a>
+
+                            <!-- WhatsApp -->
+                            <a href="https://wa.me/595991776429" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20BD5A] text-white font-semibold py-3 px-4 rounded-xl text-sm shadow-sm transition transform hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa Interactivo Embebido (7 columnas) -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-soft overflow-hidden flex flex-col min-h-[380px]">
+                    <div class="bg-cnsl-dark text-white px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-crosshairs text-cnsl-sky"></i>
+                            <span class="font-semibold text-sm">Barrio Santa Lucía • Lambaré, Central</span>
+                        </div>
+                        <a href="https://maps.app.goo.gl/rGsvji3JdsL87wX86" target="_blank" rel="noopener noreferrer" class="text-xs text-sky-300 hover:text-white underline font-medium">
+                            Abrir en app de mapas
+                        </a>
+                    </div>
+                    <div class="relative flex-1 w-full h-full min-h-[340px]">
+                        <iframe 
+                            title="Ubicación Colegio Nacional Santa Lucía - Lambaré"
+                            src="https://maps.google.com/maps?q=Colegio%20Nacional%20Santa%20Lucia%20Lambare%20Paraguay&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-full border-0 min-h-[340px]"
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER INSTITUCIONAL
+         ===================================================================== -->
+    <footer class="bg-cnsl-dark text-slate-300 pt-14 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Columna 1: Identidad -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 flex-shrink-0 flex items-center justify-center">
+                            <img id="cnsl-logo-footer"
+                                 src="logo_cnsl.png"
+                                 alt="Escudo Colegio Nacional Santa Lucía"
+                                 class="cnsl-logo-img hidden w-full h-full object-contain drop-shadow-sm">
+                            <svg id="cnsl-fallback-footer" viewBox="0 0 240 280" class="cnsl-logo-fallback w-full h-full drop-shadow-sm" aria-label="Escudo Colegio Nacional Santa Lucía">
+                                <path d="M120 8 L226 32 C226 155 192 225 120 272 C48 225 14 155 14 32 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+                                <path d="M120 22 L212 43 C212 150 182 213 120 256 C58 213 28 150 28 43 Z" fill="#1D3E8A"/>
+                                <path d="M35 48 Q120 68 205 48 L207 39 Q120 59 33 39 Z" fill="#DC2626"/>
+                                <path d="M34 55 Q120 75 206 55 L205 48 Q120 68 35 48 Z" fill="#FFFFFF"/>
+                                <path d="M33 62 Q120 82 207 62 L206 55 Q120 75 34 55 Z" fill="#0EA5E9"/>
+                                <path d="M68 152 Q94 142 118 154 L118 182 Q94 170 64 180 Z" fill="#FFFFFF"/>
+                                <path d="M172 152 Q146 142 122 154 L122 182 Q146 170 176 180 Z" fill="#FFFFFF"/>
+                                <polygon points="122,138 134,138 130,192 126,192" fill="#1E293B"/>
+                                <path d="M128 102 C138 112 142 124 133 132 L123 132 C115 124 119 110 128 102 Z" fill="#DC2626"/>
+                            </svg>
+                        </div>
+                        <h4 class="font-display font-extrabold text-white text-lg">
+                            Colegio Nacional Santa Lucía
+                        </h4>
+                    </div>
+                    <p class="text-sm text-sky-200 italic">
+                        “Forjando el futuro, un estudiante a la vez.”
+                    </p>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Vencedores del Chaco y Medalla Milagrosa, Barrio Santa Lucía - Lambaré, Paraguay.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Bachilleratos -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-white text-base">
+                        Oferta Educativa
+                    </h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><a href="#oferta-educativa" class="hover:text-sky-300 transition">• Bachillerato Técnico en Informática (Apertura 2027 - Mañana)</a></li>
+                        <li><a href="#oferta-educativa" class="hover:text-sky-300 transition">• Bachillerato Científico en Ciencias Básicas (Tarde)</a></li>
+                        <li><a href="#oferta-educativa" class="hover:text-sky-300 transition">• Bachillerato Científico en Ciencias Sociales (Noche)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Contacto Directo -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-white text-base">
+                        Atención y Redes
+                    </h4>
+                    <p class="text-sm text-slate-400">
+                        Secretaría: <span class="text-white font-semibold">Lunes a Viernes • 13:00 a 20:00 h</span>
+                    </p>
+                    <p class="text-sm text-slate-400">
+                        WhatsApp Oficial: <a href="https://wa.me/595991776429" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-emerald-400">0991 776 429</a>
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="https://www.facebook.com/profile.php?id=61551462871983" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#1877F2] text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.instagram.com/cnsllambare/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-pink-600 text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/595991776429" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-[#25D366] text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© <span id="current-year"></span> Colegio Nacional Santa Lucía - Lambaré. Todos los derechos reservados.</p>
+                <p>Educación Media • República del Paraguay</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         BOTÓN FLOTANTE DE WHATSAPP (ATENCIÓN RÁPIDA)
+         ===================================================================== -->
+    <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20los%20bachilleratos%20del%20Colegio%20Nacional%20Santa%20Lucía" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp"
+       class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl transition-transform duration-200 hover:scale-105 group">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+        <span class="hidden sm:inline text-sm">Escríbenos</span>
+    </a>
+
+    <!-- =====================================================================
+         JAVASCRIPT PARA INTERACTIVIDAD (LOGO, MENÚ MÓVIL Y AÑO DINÁMICO)
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // -----------------------------------------------------------------
+            // 1. GESTIÓN DEL LOGO ORIGINAL (logo_cnsl.png + PREVISUALIZACIÓN LOCAL)
+            // -----------------------------------------------------------------
+            const logoImgs = document.querySelectorAll('.cnsl-logo-img');
+            const logoFallbacks = document.querySelectorAll('.cnsl-logo-fallback');
+            const logoPreviewControls = document.getElementById('logo-preview-controls');
+            const logoFileInput = document.getElementById('logo-file-input');
+            const logoResetBtn = document.getElementById('logo-reset-btn');
+            const logoStatusText = document.getElementById('logo-status-text');
+            const defaultLogoSrc = 'logo_cnsl.png';
+            let activeObjectUrl = null;
+
+            /**
+             * Activa las etiquetas <img> con la URL dada y oculta el SVG de respaldo.
+             * Si logo_cnsl.png carga desde la misma carpeta, oculta el botón de prueba local
+             * para dejar la interfaz limpia. Si no existe aún en la vista previa, mantiene el
+             * respaldo SVG y el botón discreto "Probar logo local".
+             */
+            const applyLogoSource = (srcUrl, labelText, isCustomPreview = false) => {
+                if (!logoImgs.length) return;
+
+                let loadedCount = 0;
+                let hasError = false;
+
+                logoImgs.forEach((img) => {
+                    img.onload = () => {
+                        loadedCount += 1;
+                        if (!hasError && loadedCount === 1) {
+                            logoImgs.forEach((el) => el.classList.remove('hidden'));
+                            logoFallbacks.forEach((fb) => fb.classList.add('hidden'));
+                            if (logoStatusText && labelText) {
+                                logoStatusText.textContent = labelText;
+                            }
+                            if (logoPreviewControls) {
+                                // Si cargó directamente logo_cnsl.png desde la carpeta, ocultar controles de prueba
+                                logoPreviewControls.classList.toggle('hidden', !isCustomPreview);
+                            }
+                            if (logoResetBtn) {
+                                logoResetBtn.classList.toggle('hidden', !isCustomPreview);
+                            }
+                        }
+                    };
+
+                    img.onerror = () => {
+                        hasError = true;
+                        logoImgs.forEach((el) => el.classList.add('hidden'));
+                        logoFallbacks.forEach((fb) => fb.classList.remove('hidden'));
+                        if (logoPreviewControls) {
+                            logoPreviewControls.classList.remove('hidden');
+                        }
+                        if (logoStatusText) {
+                            logoStatusText.textContent = isCustomPreview
+                                ? 'No se pudo leer el archivo seleccionado.'
+                                : 'Archivo: logo_cnsl.png';
+                        }
+                        if (logoResetBtn) {
+                            logoResetBtn.classList.toggle('hidden', !isCustomPreview);
+                        }
+                    };
+
+                    img.src = srcUrl;
+                });
+            };
+
+            // Cargar automáticamente "logo_cnsl.png" desde la misma carpeta
+            applyLogoSource(
+                defaultLogoSrc,
+                'Logo cargado: logo_cnsl.png',
+                false
+            );
+
+            // Permitir que el usuario seleccione su logo desde su computadora/celular
+            if (logoFileInput) {
+                logoFileInput.addEventListener('change', (event) => {
+                    const file = event.target.files && event.target.files[0];
+                    if (!file) return;
+
+                    try {
+                        if (activeObjectUrl) {
+                            URL.revokeObjectURL(activeObjectUrl);
+                        }
+
+                        activeObjectUrl = URL.createObjectURL(file);
+                        applyLogoSource(
+                            activeObjectUrl,
+                            `Vista previa: ${file.name}`,
+                            true
+                        );
+                    } catch (err) {
+                        if (logoStatusText) {
+                            logoStatusText.textContent = 'No se pudo previsualizar la imagen.';
+                        }
+                    }
+                });
+            }
+
+            // Restaurar a la ruta por defecto ("logo_cnsl.png")
+            if (logoResetBtn) {
+                logoResetBtn.addEventListener('click', () => {
+                    if (activeObjectUrl) {
+                        URL.revokeObjectURL(activeObjectUrl);
+                        activeObjectUrl = null;
+                    }
+                    if (logoFileInput) {
+                        logoFileInput.value = '';
+                    }
+                    applyLogoSource(
+                        defaultLogoSrc,
+                        'Logo cargado: logo_cnsl.png',
+                        false
+                    );
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 2. INDICADOR DINÁMICO DE HORARIO DE SECRETARÍA (13:00 A 20:00 H)
+            // -----------------------------------------------------------------
+            const updateSecretaryStatus = () => {
+                const statusDot = document.getElementById('secretary-status-dot');
+                const statusText = document.getElementById('secretary-status-text');
+                if (!statusDot || !statusText) return;
+
+                // Obtener hora local (o zona horaria de Asunción/Paraguay si está disponible)
+                const now = new Date();
+                let dayOfWeek = now.getDay(); // 0 = Domingo, 1 = Lunes ... 6 = Sábado
+                let currentHour = now.getHours();
+                let currentMinute = now.getMinutes();
+
+                try {
+                    const pyParts = new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'America/Asuncion',
+                        weekday: 'short',
+                        hour: 'numeric',
+                        minute: 'numeric',
+                        hour12: false
+                    }).formatToParts(now);
+
+                    const weekdayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+                    const weekdayStr = pyParts.find(p => p.type === 'weekday')?.value;
+                    const hourStr = pyParts.find(p => p.type === 'hour')?.value;
+                    const minuteStr = pyParts.find(p => p.type === 'minute')?.value;
+
+                    if (weekdayStr && weekdayMap[weekdayStr] !== undefined) {
+                        dayOfWeek = weekdayMap[weekdayStr];
+                    }
+                    if (hourStr !== undefined && minuteStr !== undefined) {
+                        currentHour = parseInt(hourStr, 10) % 24;
+                        currentMinute = parseInt(minuteStr, 10);
+                    }
+                } catch (e) {
+                    // Si Intl timeZone falla, usa la hora local del dispositivo
+                }
+
+                const isWeekday = dayOfWeek >= 1 && dayOfWeek <= 5;
+                const totalMinutes = currentHour * 60 + currentMinute;
+                const openMinutes = 13 * 60;  // 13:00 h
+                const closeMinutes = 20 * 60; // 20:00 h
+                const isOpen = isWeekday && totalMinutes >= openMinutes && totalMinutes < closeMinutes;
+
+                if (isOpen) {
+                    statusDot.innerHTML = `
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+                    `;
+                    statusText.textContent = 'Abierta ahora (Atención hasta las 20:00 h)';
+                    statusText.classList.remove('text-amber-200');
+                    statusText.classList.add('text-emerald-300');
+                } else {
+                    statusDot.innerHTML = `
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-400"></span>
+                    `;
+                    statusText.textContent = 'Cerrada en este momento (Atención de Lunes a Viernes de 13:00 a 20:00 h)';
+                    statusText.classList.remove('text-emerald-300');
+                    statusText.classList.add('text-amber-200');
+                }
+            };
+
+            updateSecretaryStatus();
+            setInterval(updateSecretaryStatus, 60000);
+
+            // -----------------------------------------------------------------
+            // 3. ACTUALIZAR AÑO ACTUAL EN EL FOOTER
+            // -----------------------------------------------------------------
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // -----------------------------------------------------------------
+            // 4. CONTROL DEL MENÚ HAMBURGUESA EN DISPOSITIVOS MÓVILES
+            // -----------------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        menuIcon.classList.remove('fa-bars');
+                        menuIcon.classList.add('fa-xmark');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    }
+                });
+
+                // Cerrar menú al hacer clic en un enlace
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        menuIcon.classList.remove('fa-xmark');
+                        menuIcon.classList.add('fa-bars');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
