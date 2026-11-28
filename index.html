@@ -133,6 +133,7 @@
                 <nav class="hidden lg:flex items-center gap-7">
                     <a href="#inicio" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Inicio</a>
                     <a href="#oferta-educativa" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Oferta Educativa</a>
+                    <a href="#preinscripcion" class="text-sm font-semibold text-cnsl-navy hover:text-cnsl-sky transition-colors">Pre-inscripción</a>
                     <a href="#horarios" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Horarios</a>
                     <a href="#nosotros" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Nosotros</a>
                     <a href="#contacto" class="text-sm font-semibold text-slate-700 hover:text-cnsl-navy transition-colors">Ubicación y Contacto</a>
@@ -140,12 +141,10 @@
 
                 <!-- Botón CTA Desktop -->
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20las%20inscripciones%20en%20el%20Colegio%20Nacional%20Santa%20Lucía." 
-                       target="_blank" 
-                       rel="noopener noreferrer"
+                    <a href="#preinscripcion" 
                        class="inline-flex items-center gap-2 bg-cnsl-navy hover:bg-cnsl-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-200">
-                        <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
-                        <span>Inscripciones / WhatsApp</span>
+                        <i class="fa-solid fa-file-pen text-sky-300"></i>
+                        <span>Pre-inscripción Online</span>
                     </a>
                 </div>
 
@@ -161,6 +160,7 @@
             <div class="flex flex-col space-y-2">
                 <a href="#inicio" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Inicio</a>
                 <a href="#oferta-educativa" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Oferta Educativa</a>
+                <a href="#preinscripcion" class="mobile-link px-4 py-3 rounded-xl text-base font-bold text-cnsl-navy bg-cnsl-light/40 hover:bg-cnsl-light/70 transition">Pre-inscripción Online</a>
                 <a href="#horarios" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Horarios de Atención</a>
                 <a href="#nosotros" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Nosotros</a>
                 <a href="#contacto" class="mobile-link px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-cnsl-light/60 hover:text-cnsl-navy transition">Ubicación y Contacto</a>
@@ -321,188 +321,158 @@
     </section>
 
     <!-- =====================================================================
-         SECCIÓN OFERTA EDUCATIVA (LOS 3 BACHILLERATOS)
+         SECCIÓN PRE-INSCRIPCIÓN Y REQUISITOS
          ===================================================================== -->
-    <section id="oferta-educativa" class="py-20 lg:py-28 bg-slate-50 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
+    <section id="preinscripcion" class="py-20 lg:py-24 bg-white border-t border-slate-200/70 relative overflow-hidden">
+        <!-- Decoración sutil de fondo -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cnsl-light/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Encabezado de Sección -->
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="inline-block text-xs font-bold uppercase tracking-widest text-cnsl-sky bg-cnsl-light px-4 py-1.5 rounded-full mb-3">
-                    Propuesta Académica
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-cnsl-navy bg-cnsl-light px-4 py-1.5 rounded-full mb-3">
+                    <i class="fa-solid fa-clipboard-check text-cnsl-sky"></i>
+                    Admisiones y Matrícula
                 </span>
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-cnsl-dark tracking-tight">
-                    Nuestra Oferta Educativa
+                    Pre-inscripción Online y Requisitos
                 </h2>
                 <p class="mt-4 text-base sm:text-lg text-slate-600">
-                    Contamos con tres modalidades de Bachillerato diseñadas para potenciar el talento de cada estudiante y adaptarse a sus metas universitarias y laborales.
+                    Asegura tu lugar en el <strong>Colegio Nacional Santa Lucía</strong> completando el formulario digital de pre-inscripción y preparando los documentos solicitados.
                 </p>
             </div>
 
-            <!-- Grid de 3 Tarjetas de Bachilleratos -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-
-                <!-- TARJETA 1: BTI (DESTACADA - APERTURA 2027) -->
-                <article class="relative bg-white rounded-3xl border-2 border-cnsl-sky shadow-soft hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
-                    <!-- Cinta Superior de Novedad -->
-                    <div class="bg-gradient-to-r from-cnsl-red to-rose-600 text-white text-center py-2 px-4 text-xs font-extrabold tracking-wider uppercase flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-star text-amber-300"></i>
-                        <span>¡NUEVO! APERTURA 2027</span>
-                        <i class="fa-solid fa-star text-amber-300"></i>
-                    </div>
-
-                    <div class="p-7 sm:p-8 flex-1 flex flex-col">
-                        <!-- Icono + Badge de Turno -->
-                        <div class="flex items-center justify-between gap-4 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-cnsl-light text-cnsl-navy flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-laptop-code"></i>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Columna Izquierda: Requisitos de Inscripción (7 columnas) -->
+                <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200/90 p-7 sm:p-9 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-cnsl-navy text-white flex items-center justify-center text-lg shadow-sm">
+                                <i class="fa-solid fa-folder-open"></i>
                             </div>
-                            <span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
-                                <i class="fa-solid fa-sun text-amber-500"></i>
-                                Turno Mañana
-                            </span>
+                            <div>
+                                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cnsl-dark">
+                                    Requisitos para la Inscripción
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500">Documentación necesaria para presentar en Secretaría</p>
+                            </div>
                         </div>
 
-                        <!-- Título -->
-                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cnsl-dark mb-3 leading-snug">
-                            Bachillerato Técnico en Informática (BTI)
-                        </h3>
-
-                        <!-- Descripción -->
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
-                            Formación técnica de vanguardia en desarrollo de software, programación, redes, soporte técnico y herramientas digitales para el mundo laboral y universitario.
-                        </p>
-
-                        <!-- Puntos Clave del Perfil -->
-                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 border-t border-slate-100 pt-5">
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
-                                <span>Programación y desarrollo web/software</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
-                                <span>Redes, hardware y soporte técnico</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
-                                <span>Título Técnico de Nivel Medio</span>
-                            </li>
-                        </ul>
-
-                        <!-- Botón CTA WhatsApp Prellenado -->
-                        <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20consultar%20sobre%20los%20cupos%20para%20la%20Apertura%202027%20del%20Bachillerato%20Técnico%20en%20Informática%20(Turno%20Mañana)." 
-                           target="_blank" 
-                           rel="noopener noreferrer"
-                           class="w-full inline-flex items-center justify-center gap-2 bg-cnsl-navy hover:bg-cnsl-dark text-white font-bold py-3.5 px-5 rounded-2xl shadow-md hover:shadow-lg transition-all">
-                            <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
-                            <span>Consultar cupos 2027</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- TARJETA 2: CIENCIAS BÁSICAS Y TECNOLOGÍA -->
-                <article class="bg-white rounded-3xl border border-slate-200/90 shadow-soft hover:shadow-xl hover:border-cnsl-sky/50 transition-all duration-300 flex flex-col overflow-hidden group">
-                    <div class="h-2 bg-cnsl-navy"></div>
-                    <div class="p-7 sm:p-8 flex-1 flex flex-col">
-                        <!-- Icono + Badge de Turno -->
-                        <div class="flex items-center justify-between gap-4 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-cnsl-navy flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-atom"></i>
+                        <!-- Lista de los 3 Requisitos -->
+                        <div class="space-y-4 pt-3">
+                            <!-- Requisito 1 -->
+                            <div class="flex items-start gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-cnsl-sky/50 transition">
+                                <div class="w-10 h-10 rounded-xl bg-cnsl-light text-cnsl-navy font-display font-extrabold flex items-center justify-center flex-shrink-0">
+                                    1
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-base text-cnsl-dark flex items-center gap-2">
+                                        <span>1 copia de cédula del alumno interesado</span>
+                                    </h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                                        Fotocopia legible de ambos lados de la Cédula de Identidad Civil vigente del estudiante.
+                                    </p>
+                                </div>
+                                <i class="fa-regular fa-id-card text-xl text-cnsl-sky hidden sm:block mt-1"></i>
                             </div>
-                            <span class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
-                                <i class="fa-solid fa-cloud-sun text-cnsl-sky"></i>
-                                Turno Tarde
-                            </span>
-                        </div>
 
-                        <!-- Título -->
-                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cnsl-dark mb-3 leading-snug">
-                            Bachillerato Científico en Ciencias Básicas y Tecnología
-                        </h3>
-
-                        <!-- Descripción -->
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
-                            Sólida preparación en matemáticas, física, química, biología e investigación científica, ideal para carreras de ingeniería, salud y ciencias exactas.
-                        </p>
-
-                        <!-- Puntos Clave del Perfil -->
-                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 border-t border-slate-100 pt-5">
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-navy"></i>
-                                <span>Base sólida en ciencias exactas y naturales</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-navy"></i>
-                                <span>Metodología de investigación y laboratorio</span>
-                            </li>
-                            <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-navy"></i>
-                                <span>Enfoque preuniversitario integral</span>
-                            </li>
-                        </ul>
-
-                        <!-- Botón CTA WhatsApp Prellenado -->
-                        <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20el%20Bachillerato%20Científico%20en%20Ciencias%20Básicas%20y%20Tecnología%20(Turno%20Tarde)." 
-                           target="_blank" 
-                           rel="noopener noreferrer"
-                           class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-cnsl-navy text-cnsl-navy hover:text-white font-bold py-3.5 px-5 rounded-2xl transition-all">
-                            <i class="fa-brands fa-whatsapp text-lg text-emerald-600 group-hover:text-emerald-300"></i>
-                            <span>Más información</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- TARJETA 3: CIENCIAS SOCIALES -->
-                <article class="bg-white rounded-3xl border border-slate-200/90 shadow-soft hover:shadow-xl hover:border-cnsl-sky/50 transition-all duration-300 flex flex-col overflow-hidden group">
-                    <div class="h-2 bg-cnsl-sky"></div>
-                    <div class="p-7 sm:p-8 flex-1 flex flex-col">
-                        <!-- Icono + Badge de Turno -->
-                        <div class="flex items-center justify-between gap-4 mb-6">
-                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-cnsl-navy flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-scale-balanced"></i>
+                            <!-- Requisito 2 -->
+                            <div class="flex items-start gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-cnsl-sky/50 transition">
+                                <div class="w-10 h-10 rounded-xl bg-cnsl-light text-cnsl-navy font-display font-extrabold flex items-center justify-center flex-shrink-0">
+                                    2
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-base text-cnsl-dark flex items-center gap-2">
+                                        <span>1 copia de cédula del padre/madre o encargado</span>
+                                    </h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                                        Fotocopia legible de la Cédula de Identidad Civil del responsable legal del alumno.
+                                    </p>
+                                </div>
+                                <i class="fa-solid fa-user-shield text-xl text-cnsl-navy hidden sm:block mt-1"></i>
                             </div>
-                            <span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-800 border border-indigo-200 text-xs font-bold px-3.5 py-1.5 rounded-full">
-                                <i class="fa-solid fa-moon text-indigo-600"></i>
-                                Turno Noche
-                            </span>
-                        </div>
 
-                        <!-- Título -->
-                        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-cnsl-dark mb-3 leading-snug">
-                            Bachillerato Científico en Ciencias Sociales
+                            <!-- Requisito 3 -->
+                            <div class="flex items-start gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-cnsl-sky/50 transition">
+                                <div class="w-10 h-10 rounded-xl bg-cnsl-light text-cnsl-navy font-display font-extrabold flex items-center justify-center flex-shrink-0">
+                                    3
+                                </div>
+                                <div class="flex-1">
+                                    <h4 class="font-bold text-base text-cnsl-dark flex items-center gap-2">
+                                        <span>Rellenar una ficha de inscripción</span>
+                                    </h4>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                                        Completa previamente tus datos en el formulario online y finaliza la firma de la ficha física en Secretaría.
+                                    </p>
+                                </div>
+                                <i class="fa-solid fa-file-pen text-xl text-emerald-600 hidden sm:block mt-1"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-50/80 border border-blue-100 rounded-2xl p-4 flex items-center gap-3 text-xs sm:text-sm text-cnsl-dark">
+                        <i class="fa-solid fa-circle-info text-cnsl-sky text-lg flex-shrink-0"></i>
+                        <span>
+                            La entrega de copias físicas se realiza en Secretaría de <strong>Lunes a Viernes de 13:00 a 20:00 h</strong>.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta CTA Formulario Google Forms (5 columnas) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-cnsl-dark via-cnsl-navy to-sky-900 text-white rounded-3xl shadow-soft p-7 sm:p-9 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -top-16 -right-16 w-56 h-56 bg-cnsl-sky/25 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-blue-400/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="relative space-y-5">
+                        <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-sky-200 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full">
+                            <i class="fa-solid fa-bolt text-amber-300"></i>
+                            Paso 1 • Registro Digital
+                        </span>
+
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                            Formulario Oficial de Pre-inscripción
                         </h3>
 
-                        <!-- Descripción -->
-                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 flex-1">
-                            Enfoque integral en humanidades, historia, economía, comunicación y liderazgo ciudadano, con horarios flexibles pensados para jóvenes y adultos que trabajan o buscan superarse.
+                        <p class="text-sm sm:text-base text-sky-100/90 leading-relaxed">
+                            Completa el formulario online con los datos del estudiante, el bachillerato de interés y el turno preferido. Te tomará menos de 3 minutos.
                         </p>
 
-                        <!-- Puntos Clave del Perfil -->
-                        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 border-t border-slate-100 pt-5">
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-sky-100 pt-2">
                             <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
-                                <span>Formación en derecho, economía y humanidades</span>
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <span>Disponible las 24 horas desde celular o PC</span>
                             </li>
                             <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
-                                <span>Ideal para jóvenes y adultos trabajadores</span>
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <span>Válido para los 3 Bachilleratos (incluye Apertura 2027)</span>
                             </li>
                             <li class="flex items-center gap-2.5">
-                                <i class="fa-solid fa-circle-check text-cnsl-sky"></i>
-                                <span>Acompañamiento docente cercano</span>
+                                <i class="fa-solid fa-check text-emerald-400"></i>
+                                <span>Agiliza tu atención al acercarte al colegio</span>
                             </li>
                         </ul>
+                    </div>
 
-                        <!-- Botón CTA WhatsApp Prellenado -->
-                        <a href="https://wa.me/595991776429?text=Hola,%20quisiera%20más%20información%20sobre%20el%20Bachillerato%20Científico%20en%20Ciencias%20Sociales%20(Turno%20Noche)." 
+                    <div class="relative pt-8 space-y-3">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeMFywFIc7vLGtCQ6SE0fdOKw72Yj0kfMjhrdEgVvb4SF1rfg/viewform?usp=preview" 
                            target="_blank" 
                            rel="noopener noreferrer"
-                           class="w-full inline-flex items-center justify-center gap-2 bg-slate-100 hover:bg-cnsl-navy text-cnsl-navy hover:text-white font-bold py-3.5 px-5 rounded-2xl transition-all">
-                            <i class="fa-brands fa-whatsapp text-lg text-emerald-600 group-hover:text-emerald-300"></i>
-                            <span>Más información</span>
+                           class="w-full inline-flex items-center justify-center gap-2.5 bg-cnsl-sky hover:bg-sky-400 text-slate-950 font-extrabold py-4 px-6 rounded-2xl shadow-glow transition-all duration-200 transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-file-lines text-lg"></i>
+                            <span>Completar Pre-inscripción</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+
+                        <a href="https://wa.me/595991776429?text=Hola,%20ya%20completé%20el%20formulario%20de%20pre-inscripción%20y%20quisiera%20consultar%20sobre%20la%20entrega%20de%20documentos." 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-sm font-semibold py-3 px-5 rounded-2xl transition">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <span>¿Dudas con el formulario? Escríbenos</span>
                         </a>
                     </div>
-                </article>
+                </div>
 
             </div>
         </div>
